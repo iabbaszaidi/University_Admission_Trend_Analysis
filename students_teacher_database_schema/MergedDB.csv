@@ -1,0 +1,6 @@
+student_id,first_name,last_name,phone_number,nationality,major,gpa,email,department,Year,courses_enrolled,attendance_percentage,age,address,enrollment_year,semester
+1,Muhammad,Zaki,123-456-7890,Pakistani,Computer Science,3.8,mzaki@gmail.com,Engineering,2002,"Math, Physics",95.5,20,123 Oak Street,2022,6
+2,Mohammad,Abbas,987-654-3210,Pakistani,Mathematics,3.7,abbas@gmail.com,Business,2001,"Economics, Marketing",90.75,21,456 Pine Street,2021,8
+3,Muhammad,Hasan,555-555-5555,Pakistani,Physics,3.9,Hasan@gamail.com,Journalism,2000,"Writing, Communication",88.2,22,789 Maple Street,2020,10
+4,Sami-Ul-Haq,,444-444-4444,Pakistani,Biology,4,sami@gmail.com,History,1999,"Ancient Studies, Mythology",85,19,321 Birch Street,2023,4
+5,Kumail,Abbas,555-555-5555,Pakistani,Computer Science,3.9,kumail@gmail.com,Engineering,2002,"Math, Physics",70,19,123 Maple,2022,6

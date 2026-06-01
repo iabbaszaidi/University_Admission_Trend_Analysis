@@ -1,0 +1,170 @@
+use university;
+
+
+-- Create auxiliary tables for foreign key references
+
+
+-- CREATE TABLE countries (
+-- country_id INT AUTO_INCREMENT PRIMARY KEY,
+-- country_name VARCHAR(100) NOT NULL
+-- );
+-- CREATE TABLE provinces (
+-- province_id INT AUTO_INCREMENT PRIMARY KEY,
+-- province_name VARCHAR(100) NOT NULL,
+-- country_id INT,
+-- FOREIGN KEY (country_id) REFERENCES countries(country_id)
+-- );
+-- CREATE TABLE cities (
+-- city_id INT AUTO_INCREMENT PRIMARY KEY,
+-- city_name VARCHAR(100) NOT NULL,
+-- province_id INT,
+-- FOREIGN KEY (province_id) REFERENCES provinces(province_id)
+-- );
+-- CREATE TABLE majors (
+-- major_id INT AUTO_INCREMENT PRIMARY KEY,
+-- major_name VARCHAR(100) NOT NULL
+-- );
+-- -- Create departments table
+-- CREATE TABLE departments (
+-- department_id INT AUTO_INCREMENT PRIMARY KEY,
+-- department_name VARCHAR(100),
+-- department_head VARCHAR(100)
+-- );
+-- -- Create students table with the additional fields
+-- CREATE TABLE students (
+-- seat_no VARCHAR(50) PRIMARY KEY,
+-- cnic CHAR(13) UNIQUE NOT NULL,
+-- first_name VARCHAR(100) NOT NULL,
+-- last_name VARCHAR(100) NOT NULL,
+-- father_name VARCHAR(100) NOT NULL,
+-- dob DATE NOT NULL,
+-- gender VARCHAR(10) NOT NULL CHECK (gender IN ('Male',
+-- 'Female', 'Other')),
+-- city_id INT NOT NULL,
+-- province_id INT NOT NULL,
+-- country_id INT NOT NULL,
+-- major_id INT NOT NULL,
+-- department_id INT,
+-- program_type VARCHAR(10) NOT NULL CHECK (program_type IN
+-- ('Bachelor', 'Master', 'PhD')),
+-- program VARCHAR(10) NOT NULL CHECK (program IN ('Morning',
+-- 'Evening')),
+-- enrollment_year INT,
+-- graduation_year INT,
+-- gpa DECIMAL(3, 2),
+-- status VARCHAR(10) NOT NULL DEFAULT 'Active' CHECK (status
+-- IN ('Active', 'Graduated', 'Dropped Out')),
+-- guardian_name VARCHAR(100),
+-- guardian_phone VARCHAR(15),
+-- phone_number VARCHAR(15) NOT NULL,
+-- email VARCHAR(100) UNIQUE NOT NULL,
+-- address_1 VARCHAR(255) NOT NULL,
+-- address_2 VARCHAR(255),
+-- postal_code VARCHAR(10) NOT NULL,
+-- admission_date DATE,
+-- FOREIGN KEY (city_id) REFERENCES cities(city_id),
+-- FOREIGN KEY (province_id) REFERENCES
+-- provinces(province_id),
+-- FOREIGN KEY (country_id) REFERENCES countries(country_id),
+-- FOREIGN KEY (major_id) REFERENCES majors(major_id),
+-- FOREIGN KEY (department_id) REFERENCES
+-- departments(department_id)
+-- );
+-- -- Create teachers table
+-- CREATE TABLE teachers (
+-- teacher_id INT AUTO_INCREMENT PRIMARY KEY,
+-- first_name VARCHAR(50),
+-- last_name VARCHAR(50),
+-- email VARCHAR(100) UNIQUE,
+-- phone_number VARCHAR(20)
+-- );
+-- -- Create courses table
+-- CREATE TABLE courses (
+-- course_id INT AUTO_INCREMENT PRIMARY KEY,
+-- course_name VARCHAR(100),
+-- course_code VARCHAR(10) UNIQUE,
+-- credit_hours INT,
+-- department VARCHAR(100),
+-- teacher_id INT,
+-- FOREIGN KEY (teacher_id) REFERENCES teachers(teacher_id)
+-- );
+-- -- Create enrollments table
+-- CREATE TABLE enrollments (
+-- enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+-- seat_no VARCHAR(50),
+-- course_id INT,
+-- enrollment_date DATE,
+-- grade VARCHAR(2),
+-- FOREIGN KEY (seat_no) REFERENCES students(seat_no),
+-- FOREIGN KEY (course_id) REFERENCES courses(course_id)
+-- );
+-- -- Insert data into countries, provinces, cities, majors, and departments
+-- INSERT INTO countries (country_name) VALUES ('Pakistan'),
+-- ('USA'), ('UK');
+-- INSERT INTO provinces (province_name, country_id) VALUES
+-- ('Sindh', 1), ('Punjab', 1), ('California', 2);
+-- INSERT INTO cities (city_name, province_id) VALUES
+-- ('Karachi', 1), ('Lahore', 2), ('Los Angeles', 3);
+-- INSERT INTO majors (major_name) VALUES ('Computer Science'),
+-- ('Mathematics'), ('Physics');
+-- INSERT INTO departments (department_name, department_head)
+-- VALUES ('Computer Science', 'Dr. Ahmed Khan'), ('Mathematics',
+-- 'Dr. Sara Ali'), ('Physics', 'Dr. Kamal Aziz');
+-- -- Insert data into students with additional fields
+-- INSERT INTO students (seat_no, cnic, first_name, last_name,
+-- father_name, dob, gender, city_id, province_id, country_id,
+-- major_id, department_id, program_type, program,
+-- enrollment_year, graduation_year, gpa, status, guardian_name,
+-- guardian_phone, phone_number, email, address_1, address_2,
+-- postal_code, admission_date)
+-- VALUES
+-- ('2021-1234', '4210112345671', 'Zubair', 'Shaikh', 'Shamim
+-- Ahmed Shaikh', '2002-04-23', 'Male', 1, 1, 1, 1, 1, 'Bachelor',
+-- 'Morning', 2021, NULL, NULL, 'Active', 'Shamim Ahmed Shaikh',
+-- '1234567890', '1234567890', 'zubair@email.com', 'karachi
+-- pakistan', NULL, '75270', '2023-09-01'),
+-- ('2021-5678', '4210112345672', 'Syeda', 'Rameen', 'Nadeem
+-- Ahmed', '2001-08-10', 'Female', 2, 2, 1, 2, 2, 'Bachelor',
+-- 'Evening', 2021, NULL, NULL, 'Active', 'Nadeem Ahmed',
+-- '1234567891', '1234567891', 'syeda@email.com', 'karachi
+-- pakistan', NULL, '75271', '2023-09-01'),
+-- ('2021-5677', '4210112345673', 'Mustafa', 'Ahmed', 'Abrar
+-- Ahmed', '2003-02-01', 'Male', 2, 2, 1, 2, 2, 'Bachelor',
+-- 'Evening', 2021, NULL, NULL, 'Active', 'Abrar Ahmed',
+-- '1234567891', '1234567891', 'mustafa@email.com', 'karachi
+-- pakistan', NULL, '75271', '2023-09-01');
+-- -- Insert data into teachers
+-- INSERT INTO teachers (first_name, last_name, email,
+-- phone_number)
+-- VALUES
+-- ('Fareed', 'Alvi', 'Fareed.Alvi@email.com', '555-1234'),
+-- ('Dr. Kashif', 'Shaikh', 'Kashif.shaikh@email.com', '555-
+-- 2345'),
+-- ('Ms. Maryam', 'Khan', 'Maryam.Khan@email.com', '555-3456');
+-- -- Insert data into courses and link to teachers
+-- INSERT INTO courses (course_name, course_code, credit_hours,
+-- department, teacher_id)
+-- VALUES
+-- ('BS Software Eng', 'SE101', 3, 'Computer Science', 1),
+-- ('BS Mathematics', 'MATH101', 3, 'Mathematics', 2),
+-- ('BS Physics', 'PHY101', 3, 'Physics', 2),
+-- ('BS Biology', 'BIO101', 3, 'Biology', 3),
+-- ('BS Computer Science', 'CS101', 3, 'Computer Science', 3);
+-- -- Insert enrollments
+-- INSERT INTO enrollments (seat_no, course_id, enrollment_date)
+-- VALUES
+-- ('2021-1234', 1, '2023-09-15'),
+-- ('2021-5678', 2, '2023-09-15');
+-- Fetch data: Students enrolled in 'BS Software Eng' course
+SELECT s.first_name AS student_first_name, s.last_name AS
+student_last_name,
+c.course_name, t.first_name AS teacher_first_name,
+t.last_name AS teacher_last_name
+FROM students s
+JOIN enrollments e ON s.seat_no = e.seat_no
+JOIN courses c ON e.course_id = c.course_id
+JOIN teachers t ON c.teacher_id = t.teacher_id
+WHERE c.course_name = 'BS Software Eng';
+-- Fetch all students
+SELECT * FROM students;
+SELECT * FROM countries;
