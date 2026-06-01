@@ -4,7 +4,7 @@ A complete data analytics project performing end-to-end preprocessing, explorato
 
 ---
 
-## 📌 Project Summary
+##  Project Summary
 
 This project demonstrates a full data pipeline — from raw relational database exports to a cleaned, analysis-ready dataset loaded into **Power BI** for interactive dashboards.
 
@@ -22,7 +22,6 @@ This project demonstrates a full data pipeline — from raw relational database 
 ```
 University_Admission_Trend_Analysis/
 │
-├── University_Admission_Trend_Analysis.ipynb   ← Main Python notebook (full pipeline)
 │
 ├── students_teacher_database_schema/           ← Raw database files
 │   ├── MergedDB.csv                            ← Student records (GPA, Major, Dept, Attendance)
@@ -37,7 +36,10 @@ University_Admission_Trend_Analysis/
 │   ├── Cleaned_Merged.csv                      ← Final cleaned dataset (Power BI input)
 │   ├── Merged.csv                              ← Raw merged admission data
 │   └── Final_Merged.pbix                       ← Power BI dashboard file
-│
+|
+│__Script
+|  ├── University_Admission_Trend_Analysis.ipynb   ← Main Python notebook (full pipeline)
+|
 └── Report/
     └── addimision trend.pdf                    ← Final project report
 ```
@@ -64,20 +66,8 @@ Both datasets are concatenated into a single unified dataframe after aligning co
 ### Step 4 — Schema Alignment & Export
 Cleaned dataframe is exported as `Final_output/Cleaned_Merged.csv`, matching the schema used in the Power BI dashboard.
 
-### Step 5 — Exploratory Data Analysis (EDA)
-Charts generated and saved to `Final_output/`:
 
-| Chart | Insight |
-|---|---|
-| Enrollment by Year | Admission trend over time |
-| Students by Department | Top departments |
-| Students by Major | Most popular majors |
-| GPA Distribution | Academic performance spread |
-| Attendance Distribution | Attendance patterns |
-| GPA vs Attendance | Correlation analysis |
 
-### Step 6 — Trend Prediction (Scikit-learn)
-Linear Regression model trained on historical yearly enrollment data to forecast admissions for the next 3 years.
 
 ---
 
@@ -92,27 +82,6 @@ The `Final_Merged.pbix` file contains an interactive dashboard built from `Clean
 
 ---
 
-## ▶️ How to Run
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/iabbaszaidi/University_Admission_Trend_Analysis.git
-cd University_Admission_Trend_Analysis
-```
-
-**2. Install dependencies**
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
-
-**3. Open the notebook**
-```bash
-jupyter notebook University_Admission_Trend_Analysis.ipynb
-```
-
-**4. Run all cells** — the notebook will load data, clean it, generate charts, and export `Cleaned_Merged.csv`.
-
----
 
 ## 🛠 Tech Stack
 
@@ -120,9 +89,6 @@ jupyter notebook University_Admission_Trend_Analysis.ipynb
 |---|---|
 | **Python** | Core data processing |
 | **Pandas / NumPy** | Data manipulation |
-| **Matplotlib / Seaborn** | Visualizations |
-| **Scikit-learn** | Linear Regression for trend prediction |
-| **SQL Server** | Source relational database |
 | **Power BI** | Interactive dashboard |
 
 ---
